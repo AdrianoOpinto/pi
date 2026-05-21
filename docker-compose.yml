@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: abracadabra-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: abracadabra
+      POSTGRES_PASSWORD: abracadabra123
+      POSTGRES_DB: abracadabra
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./postgres:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7
+    container_name: abracadabra-redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - ./redis:/data
+
+  backend:
+    build: ./backend
+    container_name: abracadabra-backend
+    restart: always
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build: ./frontend
+    container_name: abracadabra-frontend
+    restart: always
+    ports:
+      - "3000:3000"
