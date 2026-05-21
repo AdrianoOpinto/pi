@@ -1,0 +1,6 @@
+postgres/
+redis/
+node_modules/
+.next/
+.env
+*.log
